@@ -6,7 +6,7 @@ This pipeline transforms **MIMIC-IV v3.1** CSV files into two flat tables that m
 
 All concept names in the output **must exactly match** a raw-concept attribute name from `tak-repo-portable.json`. The ETL only uses TAK objects where `family == "raw-concept"` and `derived_from == null`, so parameterized raw concepts are not treated as input concepts.
 
-The companion script is `mimic_pipeline.py` — it currently targets MIMIC-III and must be ported to MIMIC-IV per this spec.
+The companion script is `mimic_pipeline.py`, which implements this spec against MIMIC-IV v3.1.
 
 ---
 
@@ -466,7 +466,7 @@ mimic-dataset/
 │       └── ...
 ├── tak-repo-portable.json               ← portable TAK repo; raw-concept attributes define allowed ConceptName values
 ├── CLAUDE.md                            ← this file
-├── mimic_pipeline.py                    ← to be ported MIMIC-III → MIMIC-IV
+├── mimic_pipeline.py                    ← the ETL (MIMIC-IV v3.1)
 └── output/
     ├── context_data.csv                 ← output table 1
     └── concept_events.csv               ← output table 2
